@@ -1,11 +1,4 @@
 @font-face {
-  font-family: "Black Ops One";
-  src: url("fonts/black-ops-one.woff2") format("woff2");
-  font-weight: 400;
-  font-display: swap;
-}
-
-@font-face {
   font-family: "Lato";
   src: url("fonts/lato-700.woff2") format("woff2");
   font-weight: 700;
@@ -58,18 +51,50 @@ a, a:visited {
   height: auto;
 }
 
-/* The 12px floor keeps the wordmark legible on phones in landscape. It only
-   applies below the PDF's 720pt width. */
+/* Hovering the middle photo covers it with the FS logo grid on 80% white. */
+.hover-grid {
+  position: relative;
+}
+
+.hover-grid::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("assets/fs-logo-grid.svg") center / 90% no-repeat, rgb(255 255 255 / 0.8);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.hover-grid:hover::after {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hover-grid::after {
+    transition: none;
+  }
+}
+
+/* The footer logo sits in the band below the photos. The 12px floor keeps the
+   copyright sign legible on phones in landscape. */
 .mark {
   position: absolute;
-  left: 1.04cqw;
-  bottom: 2.05cqw;
-  font: 700 max(1.667cqw, 12px)/1 "Black Ops One", sans-serif;
-  white-space: nowrap;
+  left: 1.15cqw;
+  bottom: 1.4cqw;
+  display: flex;
+  align-items: center;
+  gap: 0.6cqw;
+  text-decoration: none;
+}
+
+.mark img {
+  display: block;
+  width: auto;
+  height: max(4cqw, 28px);
 }
 
 .copyright {
-  font-family: "Lato", sans-serif;
+  font: 700 max(1.667cqw, 12px)/1 "Lato", sans-serif;
 }
 
 /* Phones in portrait: a 16:9 slide would be too small, so the photos stack. The
@@ -97,6 +122,14 @@ a, a:visited {
   .mark {
     position: static;
     margin-top: 16px;
+    gap: 8px;
+  }
+
+  .mark img {
+    height: 48px;
+  }
+
+  .copyright {
     font-size: 16px;
   }
 }
