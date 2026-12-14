@@ -51,8 +51,10 @@ a, a:visited {
   height: auto;
 }
 
-/* Hovering the middle photo covers it with the FS logo grid on 80% white. */
+/* Hovering a photo covers it with its grid on 80% white. The middle photo uses
+   the FS logo grid; the side photos set their own grid through --grid. */
 .hover-grid {
+  --grid: url("assets/fs-logo-grid.svg");
   position: relative;
 }
 
@@ -60,7 +62,7 @@ a, a:visited {
   content: "";
   position: absolute;
   inset: 0;
-  background: url("assets/fs-logo-grid.svg") center / 90% no-repeat, rgb(255 255 255 / 0.8);
+  background: var(--grid) center / 90% no-repeat, rgb(255 255 255 / 0.8);
   opacity: 0;
   transition: opacity 0.2s ease;
 }
