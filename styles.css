@@ -51,9 +51,9 @@ a, a:visited {
   height: auto;
 }
 
-/* Hovering a photo covers it with its grid on 80% white. The middle photo uses
-   the square FS logo grid, inset; the side photos set their own full-size grid
-   through --grid and --grid-size. */
+/* Hovering a photo covers it with its grid on 80% white, inset to 90% width so
+   the artwork keeps clear of the edges. The middle photo uses the FS logo grid;
+   the side photos set their own through --grid. */
 .hover-grid {
   --grid: url("assets/fs-logo-grid.svg");
   --grid-size: 90%;
