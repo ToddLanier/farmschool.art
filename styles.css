@@ -17,32 +17,43 @@
   margin: 0;
 }
 
+/* --gap spaces the page edges and the photos. --mark-h is the footer logo's
+   height; with its padding it makes --footer-h, the band the photos leave free. */
+:root {
+  --gap: clamp(8px, 1.15vw, 16px);
+  --mark-h: clamp(32px, 5vw, 80px);
+  --footer-h: calc(var(--mark-h) + 3 * var(--gap));
+}
+
+/* A column the height of the window: the photos take all the room above the
+   footer, which stays at the bottom. */
 body {
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
   min-height: 100dvh;
   background: var(--green);
   color: var(--ink);
 }
 
 a, a:visited {
-  color:black;
+  color: black;
 }
 
-/* The slide keeps its 16:9 shape and scales to fit the window. Sizes in cqw are
-   the PDF's measurements as a percentage of its 720pt page width. */
-.slide {
-  position: relative;
-  width: min(100vw, 100dvh * 16 / 9);
-  aspect-ratio: 16 / 9;
-  container-type: inline-size;
+main {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: var(--gap) var(--gap) 0;
 }
 
+/* Three 3:4 photos side by side are 2.25 times as wide as they are tall, plus
+   the gaps. The row takes the full width unless that would make the photos
+   taller than the space above the footer. */
 .photos {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 1.15cqw;
-  padding: 6.95cqw 1.15cqw 0;
+  gap: var(--gap);
+  width: min(100%, (100dvh - var(--footer-h) - var(--gap)) * 2.25 + 2 * var(--gap));
 }
 
 .photos img {
@@ -79,61 +90,38 @@ a, a:visited {
   }
 }
 
-/* The footer logo sits in the band below the photos. The 12px floor keeps the
-   copyright sign legible on phones in landscape. */
+footer {
+  display: flex;
+  justify-content: center;
+  padding: var(--gap);
+}
+
+/* The 12px floor keeps the copyright sign legible on small screens. */
 .mark {
-  position: absolute;
-  left: 1.15cqw;
-  bottom: 1.4cqw;
   display: flex;
   align-items: center;
-  gap: 0.6cqw;
+  gap: 0.5em;
+  font: 700 max(calc(var(--mark-h) * 0.42), 12px)/1 "Lato", sans-serif;
   text-decoration: none;
 }
 
 .mark img {
   display: block;
   width: auto;
-  height: max(4cqw, 28px);
+  height: var(--mark-h);
 }
 
-.copyright {
-  font: 700 max(1.667cqw, 12px)/1 "Lato", sans-serif;
-}
-
-/* Phones in portrait: a 16:9 slide would be too small, so the photos stack. The
-   max-width keeps each 3:4 photo within the screen height on wider foldables. */
+/* Phones in portrait: the photos stack and the page scrolls. The max-width
+   keeps each 3:4 photo within the screen height on wider foldables. */
 @media (max-width: 700px) and (orientation: portrait) {
-  body {
-    display: block;
-  }
-
-  .slide {
-    width: auto;
-    max-width: calc(100svh * 3 / 4);
-    margin-inline: auto;
-    aspect-ratio: auto;
-    container-type: normal;
-    padding: 16px;
+  :root {
+    --gap: 16px;
+    --mark-h: 52px;
   }
 
   .photos {
     grid-template-columns: 1fr;
-    gap: 16px;
-    padding: 0;
-  }
-
-  .mark {
-    position: static;
-    margin-top: 16px;
-    gap: 8px;
-  }
-
-  .mark img {
-    height: 48px;
-  }
-
-  .copyright {
-    font-size: 16px;
+    width: 100%;
+    max-width: calc(100svh * 3 / 4);
   }
 }
