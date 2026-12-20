@@ -21,7 +21,7 @@
    height; with its padding it makes --footer-h, the band the photos leave free. */
 :root {
   --gap: clamp(8px, 1.15vw, 16px);
-  --mark-h: clamp(32px, 5vw, 80px);
+  --mark-h: clamp(32px, 2vw, 80px);
   --footer-h: calc(var(--mark-h) + 3 * var(--gap));
 }
 
@@ -116,7 +116,7 @@ footer {
 @media (max-width: 700px) and (orientation: portrait) {
   :root {
     --gap: 16px;
-    --mark-h: 52px;
+    --mark-h: 24px;
   }
 
   .photos {
