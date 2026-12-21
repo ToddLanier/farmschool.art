@@ -69,6 +69,7 @@ main {
   --grid: url("assets/fs-logo-grid.svg");
   --grid-size: 90%;
   position: relative;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .hover-grid::after {
@@ -80,8 +81,20 @@ main {
   transition: opacity 0.2s ease;
 }
 
-.hover-grid:hover::after {
+/* iOS Safari applies :hover on tap only to elements it treats as tappable, so
+   each photo is focusable too: a tap focuses it and a tap elsewhere hides it.
+   Keyboard users get the same overlay with Tab. */
+.hover-grid:is(:hover, :focus)::after {
   opacity: 1;
+}
+
+.hover-grid:focus {
+  outline: none;
+}
+
+.hover-grid:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
