@@ -62,12 +62,13 @@ main {
   height: auto;
 }
 
-/* Hovering a photo covers it with its grid on 80% white, inset to 90% width so
-   the artwork keeps clear of the edges. The middle photo uses the FS logo grid;
-   the side photos set their own through --grid. */
+/* Hovering a photo covers it with its grid on 80% white. Each grid SVG is drawn
+   on a 1200x1600 page, the photos' own 3:4 shape, with its margins built in, so
+   it fills the photo and the three line up. The middle photo uses the FS logo
+   grid; the side photos set their own through --grid. */
 .hover-grid {
   --grid: url("assets/fs-logo-grid.svg");
-  --grid-size: 90%;
+  --grid-size: 100%;
   position: relative;
   -webkit-tap-highlight-color: transparent;
 }
